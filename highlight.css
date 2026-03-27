@@ -1,0 +1,41 @@
+/* Base highlight style */
+mark.alt-s-highlight {
+  color: #000000 !important;
+  border-radius: 2px;
+  padding: 0 1px;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: filter 0.15s ease;
+  position: relative;
+}
+
+/* Yellow — Alt+S */
+mark.alt-s-highlight--yellow {
+  background-color: rgba(255, 245, 100, 0.856) !important;
+}
+
+mark.alt-s-highlight--yellow:hover {
+  filter: brightness(0.92);
+  /* outline: 1px dashed rgba(200, 180, 0, 0.6); */
+}
+
+/* Show ✕ hint on hover via tooltip/pseudo-element */
+mark.alt-s-highlight:hover::after {
+  content: "✕";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  background: #333;
+  color: #fff;
+  font-size: 9px;
+  text-align: center;
+  border-radius: 50%;
+  opacity: 0.9;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}

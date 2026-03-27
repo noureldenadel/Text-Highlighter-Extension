@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Text Highlighter",
+  "version": "2.0",
+  "description": "Highlight selected text in yellow. Alt+S=Yellow. Click to remove.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["highlight.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "highlight-yellow": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "Highlight selected text in yellow"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
